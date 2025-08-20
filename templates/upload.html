@@ -1,0 +1,19 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Upload files
+{% endblock %}
+
+{% block main %}
+
+<form action="/upload" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <h1 class="text-center my-5" style="color: var(--primary-color); font-weight: bold;">
+            <span style="color: var(--secondary-color);">DataExtractor</span> Uploader
+        </h1>
+        <input type="file" id="u_files" name="files" multiple>
+    </div>
+    <button class="btn btn-primary" type="submit">Upload</button>
+</form>
+
+{% endblock %}

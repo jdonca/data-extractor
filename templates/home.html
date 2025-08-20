@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Portfolio
+{% endblock %}
+
+{% block main %}
+<table class="table table-striped">
+    <h1 class="text-center my-5" style="color: var(--primary-color); font-weight: bold;">
+        <span style="color: var(--secondary-color);">DataExtractor</span> Homepage
+    </h1>
+    <thead>
+        <tr>
+            <th class="text-start">File</th>
+            <th class="text-end">IRPF</th>
+            <th class="text-end">Gross</th>
+            <th class="text-end">Net</th>
+        </tr>
+    </thead>
+   <tbody>
+        {% for row in rows %}
+            <tr>
+                <td class="text-start">{{ row.fname }}</td>
+                <td class="text-end">{{ row.irpf }}%</td>
+                <td class="text-end">{{ row.gross | eur }}</td>
+                <td class="text-end">{{ row.salary | eur }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+    <tfoot>
+        <tr>
+            <td class="border-0 fw-bold text-end" colspan="3">TOTAL</td>
+            <td class="border-0 w-bold text-end">{{ total | eur }}</td>
+        </tr>
+    </tfoot>
+</table>
+{% endblock %}
